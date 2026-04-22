@@ -1,0 +1,53 @@
+[project]
+name = "ib-invest-agent"
+version = "0.1.0"
+description = "Multi-agent investment analysis system modeled on IB organizational structure"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    # LLM — Ollama (local) primary, Claude API fallback
+    "anthropic>=0.40",
+    # Agent framework — LangGraph for 7-tier orchestration state machine
+    # langchain-core is a transitive dep of langgraph; use it for output parsing if needed
+    "langgraph>=0.2",
+    # Data — KR
+    "pykrx>=1.0",
+    "opendartreader>=0.1",
+    # Data — US
+    "yfinance>=0.2",
+    # Analysis
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "pandas-ta>=0.3",
+    "scipy>=1.12",
+    # Config & models
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "pyyaml>=6.0",
+    # Logging
+    "structlog>=24.1",
+    # HTTP
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "pytest-mock>=3.14",
+    "ruff>=0.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ib_invest_agent"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

@@ -1,0 +1,53 @@
+# Agent configuration — parameters and thresholds
+
+orchestrator:
+  default_scope: full       # 'full' | 'quick'
+  parallel_deep_analysis: true
+  max_deep_tickers: 20      # cap on deep analysis targets per run
+
+light_scan:
+  anomaly_thresholds:
+    volume_spike_ratio: 2.5   # x times average volume
+    price_gap_pct: 3.0        # % gap up or down
+    vix_spike_delta: 5.0      # absolute VIX increase
+  sector_top_n: 5             # top/bottom N sectors to report
+
+deep_analysis:
+  quant_weight: 0.25
+  qual_weight: 0.20
+  technical_weight: 0.15
+  sector_weight: 0.15
+  sentiment_weight: 0.10
+  macro_impact_weight: 0.10
+  portfolio_fit_weight: 0.05
+
+committee:
+  bull_bias:
+    positive_signal_multiplier: 1.7
+    negative_signal_multiplier: 0.6
+  bear_bias:
+    positive_signal_multiplier: 0.6
+    negative_signal_multiplier: 1.7
+  neutral_bias:
+    all_signal_multiplier: 1.0
+  temperature:
+    analysis: 0.0     # deterministic for quant/technical
+    committee: 0.3    # slight variation for committee debate
+  # Sell requires 2+ votes; Strong Buy requires 3/3 + confidence > 0.7
+  sell_min_votes: 2
+  strong_buy_min_confidence: 0.7
+
+risk:
+  var_confidence: 0.95      # 95% VaR
+  var_horizon_days: [1, 5]
+  stress_scenarios:
+    - "2008_financial_crisis"
+    - "covid_2020"
+    - "rate_hike_2022"
+    - "usd_krw_spike"
+
+data_cache:
+  ohlcv_ttl_hours: 4
+  fundamental_ttl_hours: 48
+  macro_ttl_hours: 12
+  sentiment_ttl_hours: 2

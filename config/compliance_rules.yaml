@@ -1,0 +1,21 @@
+# Compliance rules — position limits and portfolio constraints
+# Enforced by src/ib_invest_agent/agents/risk/compliance.py
+
+position_limits:
+  single_stock_max_weight: 0.15     # 15% max per ticker
+  single_sector_max_weight: 0.35    # 35% max per sector
+  single_market_max_weight: 0.80    # 80% max in one market (KR or US)
+  cash_min_ratio: 0.05              # 5% minimum cash
+  cash_max_ratio: 0.50              # 50% maximum cash (over-cash warning)
+
+trading_limits:
+  max_single_trade_weight_delta: 0.10   # max weight change in one trade
+  min_holding_days_before_sell: 1       # no day-trading guard
+
+# Tickers that require special approval (hard block in MVP)
+restricted_tickers: []
+
+# Warnings only (not hard blocks)
+watchlist:
+  high_concentration_threshold: 0.25   # warn if single stock > 25%
+  leverage_warning: false               # no leverage in MVP

@@ -1,0 +1,30 @@
+# Default watching markets — always monitored in light scan
+# Do not remove these 4. Add more under 'extended' if needed.
+
+default:
+  - id: KOSPI
+    region: KR
+    index_ticker: "^KS11"
+    currency: KRW
+    timezone: "Asia/Seoul"
+    trading_hours: "09:00-15:30"
+  - id: KOSDAQ
+    region: KR
+    index_ticker: "^KQ11"
+    currency: KRW
+    timezone: "Asia/Seoul"
+    trading_hours: "09:00-15:30"
+  - id: S&P500
+    region: US
+    index_ticker: "^GSPC"
+    currency: USD
+    timezone: "America/New_York"
+    trading_hours: "09:30-16:00"
+  - id: NASDAQ
+    region: US
+    index_ticker: "^IXIC"
+    currency: USD
+    timezone: "America/New_York"
+    trading_hours: "09:30-16:00"
+
+# extended: []  # Add more markets here (not default-watched)

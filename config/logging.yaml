@@ -1,0 +1,40 @@
+# Logging configuration
+# Loaded by src/ib_invest_agent/utils/logger.py
+
+level: INFO           # override with LOG_LEVEL env var
+
+handlers:
+  console:
+    enabled: true
+    level: INFO       # WARNING in production (set via LOG_CONSOLE_LEVEL env var)
+    format: pretty    # 'pretty' (dev) | 'json' (prod)
+
+  agent_log:
+    enabled: true
+    path: logs/agent.log
+    level: INFO
+    rotation: daily
+    retention_days: 30
+
+  debug_log:
+    enabled: false    # enable with DEBUG_LOG=true env var
+    path: logs/agent.debug.log
+    level: DEBUG
+    rotation: daily
+    retention_days: 7
+
+  api_log:
+    enabled: true
+    path: logs/api_calls.log
+    level: INFO
+    events: ["api.call", "api.error", "api.fallback"]   # filter to API events only
+    rotation: daily
+    retention_days: 14
+
+  llm_traces:
+    enabled: true
+    path: logs/llm_traces.log
+    level: DEBUG
+    events: ["llm.call", "llm.response", "llm.error"]
+    rotation: daily
+    retention_days: 7
